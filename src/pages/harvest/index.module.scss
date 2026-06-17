@@ -1,0 +1,394 @@
+@use '@/styles/variables.scss' as *;
+
+.harvestPage {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.tabBar {
+  display: flex;
+  background: $color-bg-card;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: $shadow-float;
+}
+
+.tabItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md 0;
+  position: relative;
+  transition: all $transition-base;
+
+  &.active {
+    .tabText {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}
+
+.tabText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.tabIndicator {
+  position: absolute;
+  bottom: 0;
+  width: 48rpx;
+  height: 6rpx;
+  background: $color-primary;
+  border-radius: $radius-round;
+}
+
+.content {
+  padding: $spacing-md $page-padding;
+}
+
+.statsCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.statsTitle {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  margin-bottom: $spacing-sm;
+}
+
+.statsValue {
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-md;
+}
+
+.statsSub {
+  display: flex;
+  gap: $spacing-lg;
+  font-size: $font-size-sm;
+  opacity: 0.9;
+}
+
+.statsSubItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.statsSubLabel {
+  font-size: $font-size-xs;
+  opacity: 0.8;
+}
+
+.statsSubValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+}
+
+.section {
+  margin-bottom: $spacing-lg;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  padding-left: $spacing-sm;
+  border-left: 6rpx solid $color-primary;
+  line-height: 1;
+}
+
+.moreLink {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.harvestCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.harvestHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.harvestBatch {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+}
+
+.harvestDate {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.statusBadge {
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  
+  &.harvesting {
+    background: rgba(255, 209, 102, 0.2);
+    color: #F59E0B;
+  }
+  
+  &.grading {
+    background: rgba(0, 119, 182, 0.1);
+    color: $color-primary;
+  }
+  
+  &.completed {
+    background: rgba(6, 214, 160, 0.1);
+    color: $color-success;
+  }
+}
+
+.harvestInfo {
+  display: flex;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  
+  .unit {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    font-weight: $font-weight-normal;
+    margin-left: 4rpx;
+  }
+}
+
+.harvestFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.waterName {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.operator {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.gradeList {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.gradeItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.gradeLevel {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-right: $spacing-md;
+}
+
+.gradeInfo {
+  flex: 1;
+}
+
+.gradeName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 6rpx;
+}
+
+.gradeDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.gradeStats {
+  text-align: right;
+}
+
+.gradeQuantity {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.gradePrice {
+  font-size: $font-size-xs;
+  color: $color-error;
+  margin-top: 4rpx;
+}
+
+.processingList {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.processingItem {
+  padding: $spacing-md $spacing-lg;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.processingHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-sm;
+}
+
+.processingName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.processingStatus {
+  font-size: $font-size-xs;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  
+  &.processing {
+    background: rgba(255, 209, 102, 0.2);
+    color: #F59E0B;
+  }
+  
+  &.completed {
+    background: rgba(6, 214, 160, 0.1);
+    color: $color-success;
+  }
+}
+
+.processingInfo {
+  display: flex;
+  gap: $spacing-md;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.salesCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.salesRow {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.salesItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.salesValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.salesLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.channelTag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  margin-right: 8rpx;
+
+  &.live {
+    background: rgba(231, 76, 60, 0.1);
+    color: #E74C3C;
+  }
+
+  &.online {
+    background: rgba(52, 152, 219, 0.1);
+    color: #3498DB;
+  }
+
+  &.offline {
+    background: rgba(155, 89, 182, 0.1);
+    color: #9B59B6;
+  }
+}
